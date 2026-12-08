@@ -1,64 +1,90 @@
 <p align="center">
-  <img alt="AirMouse Ultra logo" src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="128" height="128" />
+  <img alt="AirScroll Ultra logo" src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="128" height="128" />
 </p>
 
-# AirMouse Ultra
-AirMouse Ultra is an app that allows you to use the S Pen available on certain Galaxy devices to control the phone's on-screen cursor using air gestures.
+# AirScroll Ultra
 
-The app was created thanks to the encouragement of many people from [this Reddit thread](https://www.reddit.com/r/GalaxyS23Ultra/comments/1jbt0bk/i_made_a_simple_game_for_s_pen_and_want_to_show/) after the small success of the [Bird Hunt](https://github.com/Tronshark/AirMouseUltra) game - thanks to everyone for the ideas and feedback!
+AirScroll Ultra is an Android app that lets you control your Samsung phone with S Pen air gestures. It uses the S Pen gyroscope to move a cursor on screen and lets you perform actions without touching the display.
 
-## How does it work?
-The app uses the gyroscope built into the S Pen to track its movements. It then displays an on-screen cursor overlay using Android's Accessibility API. When the S Pen button is pressed, the app simulates a finger tap on the screen.
+## Features
 
-One important note: due to limitations of the Accessibility API, all actions are deferred - meaning they are only executed after the S Pen gesture is completed. For example, if you hold the S Pen button and draw a circle in the air, the app will simulate that motion only after you release the button, not while you're drawing it.
+- **Air Mouse mode** — Move the cursor by moving the S Pen in the air and press the S Pen button to click/drag.
+- **Scroll mode** — Use S Pen button gestures to scroll or trigger actions.
+- **Customizable settings** — Cursor size, sensitivity, opacity, hide delay, and S Pen sleep option.
+- **Simple setup guide** — Built into the app (tap the `?` icon on the home screen).
 
-### Features
-In addition to the mouse control mentioned earlier, the app also allows you to:
-- Adjust the cursor size
-- Change the mouse sensitivity
-- Automatically hide the cursor after a period of inactivity so it doesn't get in the way
-- Turn off the S Pen gyroscope after a period of inactivity to save battery
-- Change the cursor icon — the app includes three default icons, and you can also set a custom one
+## How It Works
 
-The app also includes a detailed setup guide with videos explaining how to prepare your phone for using the S Pen as a mouse. This is especially useful because some of the S Pen's built-in features need to be disabled to prevent them from interfering with AirMouse Ultra.
+1. The app connects to the Samsung S Pen Remote (Air Actions) SDK.
+2. It reads S Pen motion/button events from the S Pen gyroscope/button.
+3. It shows a cursor overlay and performs gestures using Android's Accessibility Service.
 
-You can see a demonstration of the app in this video:</br>
-[<img src="gimp/yt_thumb.png" alt="AirMouse Ultra YouTube video" height="250"/>](https://youtu.be/SMZjguBtFQQ)
+> Note: Because of Android Accessibility limitations, some gesture actions are completed after the S Pen gesture ends (not always in real time while drawing the gesture).
 
-## Supported devices
-<ins>**This app works ONLY on Samsung phones that have an S Pen with [Air Actions](https://www.samsung.com/us/support/answer/ANS10003221/) functionality.**</ins> Even if your device has a stylus but is not a Samsung device, AirMouse Ultra will not work, as it uses Samsung's SDK specifically for S Pen.
-- Samsung Galaxy Note Series: **Galaxy Note10**
-- Samsung Galaxy S Ultra Series: **Galaxy S20-S24 Ultra**
-- Samsung Galaxy Tab Series: **Galaxy Tab S6** and newer *(Air Actions depend on the specific S Pen model)*
+## How to Use
 
-It also requires Android 12 or newer.
+1. Install the APK on a supported Samsung phone.
+2. Open **AirScroll Ultra**.
+3. Tap the **`?`** icon and follow the setup guide.
+4. Enable the **AirScroll Ultra Accessibility Service** when prompted.
+5. Choose **Mouse** or **Scroll** mode from the home screen.
+6. Use your S Pen air gestures to control the phone.
 
-The S Pen SDK is quite a niche tool and has long been forgotten by Samsung. In fact, in their latest flagship phone, the S25 Ultra, they removed both Bluetooth connectivity and the gyroscope from the S Pen. So keep in mind that the app might work poorly, have bugs, or not work at all. Unfortunately, it's a bit random and depends on both the pen and the phone - don't say I didn't warn you!
+### Tips
+
+- If you need to use apps that block Accessibility (for example some payment apps), temporarily turn off the AirScroll Ultra Accessibility Service.
+- If the mode does not start after an S Pen connection issue, toggle the mode again. (This build includes a fix for a stuck mode state.)
+
+## Supported Devices
+
+AirScroll Ultra works only on **Samsung devices with an S Pen that supports Air Actions (Bluetooth + motion/gyroscope)**.
+
+Typical supported devices include:
+- Samsung Galaxy **Note10** series
+- Samsung Galaxy **S20 Ultra to S24 Ultra** series
+- Samsung Galaxy **Tab S6 and newer** (depends on S Pen model/support)
+
+**Requirements**
+- Samsung S Pen with Air Actions support
+- Android 12 or newer
+
+> Not supported on non-Samsung devices or S Pen models without Air Actions motion support. Samsung removed Bluetooth/air-motion features from some newer S Pen models (for example S25 Ultra), so compatibility depends on the phone + S Pen hardware.
+
+## Bug Fixes (This Build)
+
+- Fixed a case where Mouse/Scroll mode could get stuck as “ON” when S Pen connection failed.
+- Fixed S Pen reconnect issues caused by stale connection state.
+- Fixed mode start/stop race conditions in the accessibility service.
+- Fixed click/gesture handling issues (invalid tap path / stale press state).
+- UI updates: refreshed Home/Settings design, bottom navigation, and app icon/name.
 
 ## Download
-You can download AirMouse Ultra from the [Releases](https://github.com/Tronshark/AirMouseUltra/releases) section here on GitHub.
 
-## Screenshots
-<img src="gimp/screenshots/1.png" width="256"> <img src="gimp/screenshots/2.png" width="256"> <img src="gimp/screenshots/3.png" width="256"> <img src="gimp/screenshots/4.png" width="256">
+Download the latest APK from the [Releases](../../releases) page.
 
-## Building the Project
+## Build From Source
+
 1. Clone the repository:
    ```bash
-   git clone https://github.com/Tronshark/AirMouseUltra.git
+   git clone https://github.com/Tronshark/AirScroll-Ultra.git
    ```
-2. Open Android Studio and click `File > New > Import Project` and select the AirMouseUltra repository folder.
-3. Select the app module from the run configurations dropdown and click the Run button
+2. Open the project in Android Studio.
+3. Add your Android SDK path in `local.properties` (or let Android Studio generate it).
+4. Build/install the debug APK:
+   ```bash
+   ./gradlew :app:assembleDebug
+   ```
 
-> The app uses Firebase for analytics and crash tracking. To run the app from source, you need to place the `google-services.json` config file in the `app` folder or remove the Firebase dependencies from the app.
+> This project uses Firebase dependencies. If you do not have a `google-services.json` file, configure Firebase for your own package/app or remove Firebase dependencies before building.
 
-### Used Libraries
-- Jetpack Compose - Declarative UI toolkit for building native Android apps
-- Hilt - Dependency injection framework
-- [Haze](https://github.com/chrisbanes/haze) by [@chrisbanes](https://github.com/chrisbanes) - Real-time blur effects for Jetpack Compose
-- [S Pen Remote SDK](https://developer.samsung.com/galaxy-spen-remote/overview.html) - Samsung's SDK for accessing motion and button input from the S Pen
-- [Compose Richtext](https://github.com/halilozercan/compose-richtext) by [Halil Ozercan](https://github.com/halilozercan)
-- Android Accessibility Service API - Used to simulate touch events and show custom overlays
+## Tech Stack
+
+- Kotlin + Jetpack Compose
+- Android Accessibility Service
+- Samsung S Pen Remote SDK
+- Hilt
 
 ## Legal
-"Samsung" and "S Pen" are registered trademarks of Samsung Electronics Co., Ltd.</br>
+
+"Samsung" and "S Pen" are registered trademarks of Samsung Electronics Co., Ltd.  
 This app is not affiliated with, endorsed, or sponsored by Samsung Electronics Co., Ltd.
