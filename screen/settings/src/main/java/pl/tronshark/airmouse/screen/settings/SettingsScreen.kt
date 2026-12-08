@@ -11,13 +11,18 @@ import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.TopAppBarDefaults.TopAppBarExpandedHeight
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
@@ -72,16 +77,40 @@ private fun SettingsScreenContent(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .background(
+                Brush.verticalGradient(
+                    listOf(Color(0xFF17112A), Color(0xFF0A0914), Color(0xFF120D1F))
+                )
+            )
     ) {
-        SettingsPager(
-            pagerState = pagerState,
-            contentPadding = contentPadding,
-            refreshDataTrigger = state.showSettingsResetDialog,
-            modifier = Modifier
-                .hazeSource(navigationHazeState)
-                .hazeSource(localHazeState)
-        )
+        MaterialTheme(
+            colorScheme = darkColorScheme(
+                primary = Color(0xFFFF7AE2),
+                onPrimary = Color.White,
+                secondary = Color(0xFFB9A7FF),
+                onSecondary = Color.White,
+                background = Color(0xFF0A0914),
+                onBackground = Color(0xFFF7F1FF),
+                surface = Color(0xFF1A132B),
+                onSurface = Color(0xFFF7F1FF),
+                surfaceVariant = Color(0xFF2A203D),
+                onSurfaceVariant = Color(0xFFDCCFEE),
+                outline = Color(0x66FFFFFF),
+                primaryContainer = Color(0x44FF62D8),
+                onPrimaryContainer = Color(0xFFFFD7F5)
+            )
+        ) {
+            CompositionLocalProvider(LocalContentColor provides Color(0xFFF7F1FF)) {
+                SettingsPager(
+                    pagerState = pagerState,
+                    contentPadding = contentPadding,
+                    refreshDataTrigger = state.showSettingsResetDialog,
+                    modifier = Modifier
+                        .hazeSource(navigationHazeState)
+                        .hazeSource(localHazeState)
+                )
+            }
+        }
 
         SettingsTopAppBar(
             localHazeState = localHazeState,

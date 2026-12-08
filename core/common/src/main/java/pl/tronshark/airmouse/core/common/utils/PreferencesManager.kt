@@ -99,14 +99,14 @@ class PreferencesManager(
 
 object PrefKeys {
     val MOUSE_SENSITIVITY = PrefKey("spen_sensitivity", 50f, 1f, 1f..100f)
-    val MOUSE_CURSOR_SIZE = PrefKey("cursor_size", 60f, 1f, 20f..250f)
+    val MOUSE_CURSOR_SIZE = PrefKey("cursor_size", 20f, 1f, 2f..150f)
     val MOUSE_CURSOR_TYPE = PrefKey("cursor_type", CursorType.Light)
     val MOUSE_CURSOR_ALPHA = PrefKey("cursor_alpha", 1f, step = 0.05f, range = 0.05f..1f)
     val MOUSE_CURSOR_HIDE_DELAY = PrefKey("time_to_hide_cursor", 10f, 5f, 5f..305f)
-    val MOUSE_SLEEP_ENABLED = PrefKey("spen_sleep_enabled", true)
+    val MOUSE_SLEEP_ENABLED = PrefKey("spen_sleep_enabled", false)
     val POINT_CURSOR_TYPE = PrefKey("point_cursor_type", CursorType.Light)
     val POINT_CURSOR_ALPHA = PrefKey("point_cursor_alpha", 1f, step = 0.05f, range = 0.05f..1f)
-    val POINT_CURSOR_SIZE = PrefKey("point_cursor_size", 60f, 1f, 20f..250f)
+    val POINT_CURSOR_SIZE = PrefKey("point_cursor_size", 20f, 1f, 2f..150f)
     val SCROLL_SINGLE_PRESS_ACTION = PrefKey("scroll_single_press_action", ScrollAction.ScrollUp)
     val SCROLL_DOUBLE_PRESS_ACTION = PrefKey("scroll_double_press_action", ScrollAction.ScrollDown)
     val SCROLL_LONG_PRESS_ACTION = PrefKey("scroll_long_press_action", ScrollAction.None)

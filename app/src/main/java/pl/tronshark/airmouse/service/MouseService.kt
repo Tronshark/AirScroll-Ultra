@@ -1,6 +1,7 @@
 package pl.tronshark.airmouse.service
 
 import android.accessibilityservice.AccessibilityService
+import android.content.Intent
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import com.google.firebase.Firebase
@@ -29,8 +30,9 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class MouseService : AccessibilityService() {
 
-    private val serviceScope = CoroutineScope(context = SupervisorJob() + Dispatchers.Default)
+    private val serviceScope = CoroutineScope(context = SupervisorJob() + Dispatchers.Main.immediate)
     private var eventCollectorJob: Job? = null
+    private var modeSwitchJob: Job? = null
     private var currentMode: BaseMode? = null
 
     @Inject
@@ -58,23 +60,34 @@ class MouseService : AccessibilityService() {
         Log.d(TAG, "Received event: $event")
         when (event) {
             is Event.Start -> stopCurrentStartNew(newMode = event.mode)
-            is Event.Stop -> stopMode()
+            is Event.Stop -> {
+                modeSwitchJob?.cancel()
+                stopMode()
+            }
             is Event.PreferencesUpdated -> currentMode?.preferencesUpdated()
         }
     }
 
-    private fun stopCurrentStartNew(newMode: ModeStatus) = serviceScope.launch {
-        if (newMode != ModeStatus.Off) {
-            Firebase.analytics.logEvent(Analytics.EVENT_MODE_STARTED) {
-                param(FirebaseAnalytics.Param.ITEM_NAME, newMode.name)
+    private fun stopCurrentStartNew(newMode: ModeStatus) {
+        modeSwitchJob?.cancel()
+        modeSwitchJob = serviceScope.launch {
+            if (newMode != ModeStatus.Off) {
+                runCatching {
+                    Firebase.analytics.logEvent(Analytics.EVENT_MODE_STARTED) {
+                        param(FirebaseAnalytics.Param.ITEM_NAME, newMode.name)
+                    }
+                }
+            }
+
+            stopMode(stopMode = ModeStatus.Loading)
+            delay(timeMillis = DELAY_BETWEEN_MODES)
+            val mode = getNewMode(newMode = newMode)
+            currentMode = mode
+            mode?.start()
+            if (currentMode === mode) {
+                AppToServiceEvent.serviceStatus.tryEmit(value = newMode)
             }
         }
-
-        stopMode(stopMode = ModeStatus.Loading)
-        delay(timeMillis = DELAY_BETWEEN_MODES)
-        currentMode = getNewMode(newMode = newMode)
-        currentMode?.start()
-        AppToServiceEvent.serviceStatus.tryEmit(value = newMode)
     }
 
     private fun getNewMode(newMode: ModeStatus) = when (newMode) {
@@ -114,7 +127,27 @@ class MouseService : AccessibilityService() {
 
     override fun onInterrupt() {
         Log.e(TAG, "Accessibility service interrupted")
+        modeSwitchJob?.cancel()
+        modeSwitchJob = null
         stopMode()
+    }
+
+    override fun onUnbind(intent: Intent?): Boolean {
+        cleanupService()
+        return super.onUnbind(intent)
+    }
+
+    override fun onDestroy() {
+        cleanupService()
+        super.onDestroy()
+    }
+
+    private fun cleanupService() {
+        modeSwitchJob?.cancel()
+        modeSwitchJob = null
+        cancelAppToServiceEventObserver()
+        stopMode()
+        AppToServiceEvent.serviceStatus.value = ModeStatus.Off
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) = Unit

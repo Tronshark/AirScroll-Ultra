@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="home_logo_alt">AirMouse Ultra Logo</string>
+    <string name="home_logo_alt">AirScroll Ultra Logo</string>
     <string name="home_steps_bullet">\u00A0•</string>
     <string name="home_steps_more">More info</string>
 
     <string name="home_steps_1">Step 1</string>
-    <string name="home_steps_1_des">Enable AirMouse accessibility service</string>
+    <string name="home_steps_1_des">Enable AirScroll accessibility service</string>
 
     <string name="home_steps_2">Step 2</string>
     <string name="home_steps_2_more">Remember to REMOVE the S Pen from the phone and WAIT for a successful connection BEFORE turning on Air Mouse.</string>
@@ -13,7 +13,7 @@
     <string name="dialog_unsupported_device_title">Looks like your device isn\'t compatible</string>
     <string name="dialog_unsupported_device_button">I understand</string>
 
-    <string name="dialog_first_run_title">Welcome to AirMouse Ultra</string>
+    <string name="dialog_first_run_title">Welcome to AirScroll Ultra</string>
     <string name="dialog_first_manual_button">Go to the manual</string>
     <string name="dialog_first_dismiss_button">Dismiss</string>
 

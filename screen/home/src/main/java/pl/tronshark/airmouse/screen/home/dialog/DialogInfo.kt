@@ -26,7 +26,8 @@ import pl.tronshark.airmouse.core.ui.R as coreR
 
 @Composable
 internal fun DialogInfo(
-    onDismissRequest: () -> Unit
+    onDismissRequest: () -> Unit,
+    onOpenSetupGuide: () -> Unit = {}
 ) {
     val context = LocalContext.current
     var suggestionText by remember { mutableStateOf("") }
@@ -34,7 +35,7 @@ internal fun DialogInfo(
     AlertDialog(
         onDismissRequest = onDismissRequest,
         title = {
-            Text(text = "AirMouse Ultra")
+            Text(text = "AirScroll Ultra")
         },
         text = {
             Column(
@@ -43,6 +44,16 @@ internal fun DialogInfo(
             ) {
                 Text(text = "Version: 1.0")
                 Text(text = "Creator: TronShark")
+
+                Button(
+                    onClick = {
+                        onDismissRequest()
+                        onOpenSetupGuide()
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Setup guide")
+                }
 
                 Spacer(modifier = Modifier.height(8.dp))
 
@@ -59,7 +70,7 @@ internal fun DialogInfo(
                         if (suggestionText.isNotBlank()) {
                             val intent = Intent(Intent.ACTION_SENDTO).apply {
                                 data = "mailto:krrishkrishna612@gmail.com".toUri()
-                                putExtra(Intent.EXTRA_SUBJECT, "AirMouse Ultra - User Suggestion")
+                                putExtra(Intent.EXTRA_SUBJECT, "AirScroll Ultra - User Suggestion")
                                 putExtra(Intent.EXTRA_TEXT, suggestionText)
                             }
                             try {

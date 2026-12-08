@@ -18,7 +18,7 @@ internal sealed class Screen(
     @Serializable
     data object Home : Screen(
         titleResId = coreR.string.screen_home,
-        iconResId = R.drawable.stylus_24px
+        iconResId = R.drawable.home_24px
     )
 
     @Serializable

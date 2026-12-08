@@ -7,15 +7,19 @@ import androidx.compose.animation.core.tween
 import androidx.navigation.NavBackStackEntry
 
 internal fun AnimatedContentTransitionScope<NavBackStackEntry>.enterAnimation(): EnterTransition {
+    val goingToSettings = targetState.destination.route?.contains("Settings") == true
     return slideIntoContainer(
-        AnimatedContentTransitionScope.SlideDirection.Up,
-        animationSpec = tween(400)
+        if (goingToSettings) AnimatedContentTransitionScope.SlideDirection.Left
+        else AnimatedContentTransitionScope.SlideDirection.Right,
+        animationSpec = tween(300)
     )
 }
 
 internal fun AnimatedContentTransitionScope<NavBackStackEntry>.exitAnimation(): ExitTransition {
+    val goingToSettings = targetState.destination.route?.contains("Settings") == true
     return slideOutOfContainer(
-        AnimatedContentTransitionScope.SlideDirection.Down,
-        animationSpec = tween(400)
+        if (goingToSettings) AnimatedContentTransitionScope.SlideDirection.Left
+        else AnimatedContentTransitionScope.SlideDirection.Right,
+        animationSpec = tween(300)
     )
 }

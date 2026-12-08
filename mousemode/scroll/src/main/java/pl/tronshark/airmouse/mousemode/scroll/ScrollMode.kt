@@ -55,12 +55,20 @@ class ScrollMode(
 
         sPenManager.connect(object : ConnectionResultCallback() {
             override fun onSuccess() {
+                if (!canStartJobs) return
                 mainHandler.postDelayed({
+                    if (!canStartJobs) return@postDelayed
                     sPenManager.registerButtonEventListener(
                         ::onButtonEvent,
                         ::showErrorAndStopService
                     )
                 }, PenConst.DELAY_TO_EVENT_REGISTER_MS)
+            }
+
+            override fun onFailure(errorCode: Int) {
+                super.onFailure(errorCode)
+                if (!canStartJobs) return
+                showErrorAndStopService(errorCode)
             }
         })
     }
@@ -97,6 +105,9 @@ class ScrollMode(
                 pendingSinglePressRunnable?.let { mainHandler.removeCallbacks(it) }
                 pendingSinglePressRunnable = null
 
+                if (singlePressAction == ScrollAction.Default) {
+                    sPenManager.unregisterAirMotionEventListener()
+                }
                 executeScrollAction(doublePressAction)
             } else {
                 lastClickTime = now
@@ -119,7 +130,9 @@ class ScrollMode(
 
             if (singlePressAction == ScrollAction.Default) {
                 sPenManager.unregisterAirMotionEventListener()
-                performScrollGesture()
+                if (kotlin.math.abs(deltaY) > 0f) {
+                    performScrollGesture()
+                }
                 Log.d(tagName, "DeltaY: $deltaY")
             } else if (singlePressAction != ScrollAction.None) {
                 pendingSinglePressRunnable = Runnable {
@@ -150,13 +163,14 @@ class ScrollMode(
 
         val path = Path().apply {
             moveTo(centerX, centerY)
+            lineTo(centerX + 1f, centerY + 1f)
         }
         val stroke = StrokeDescription(path, 0L, 50L)
         val gesture = GestureDescription.Builder()
             .addStroke(stroke)
             .build()
 
-        dispatchGesture(gesture, null, null)
+        runCatching { dispatchGesture(gesture, null, null) }
     }
 
     private fun performFixedScroll(isDown: Boolean) {

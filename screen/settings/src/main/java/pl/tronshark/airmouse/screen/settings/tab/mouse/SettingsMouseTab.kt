@@ -3,6 +3,7 @@ package pl.tronshark.airmouse.screen.settings.tab.mouse
 import android.net.Uri
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -11,10 +12,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -146,14 +149,13 @@ private fun LazyListScope.sPenSleepCheckBox(
             .clickable {
                 onSPenSleepEnabledChange(!sPenSleepEnabled)
             }
+            .padding(horizontal = pad_m, vertical = pad_m),
+        horizontalArrangement = Arrangement.spacedBy(pad_m)
     ) {
-        Checkbox(
-            checked = sPenSleepEnabled,
-            onCheckedChange = onSPenSleepEnabledChange
-        )
-        Column {
+        Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = stringResource(R.string.settings_s_pen_sleep_info)
+                text = stringResource(R.string.settings_s_pen_sleep_info),
+                color = Color(0xFFF7F1FF)
             )
             Crossfade(sPenSleepEnabled) {
                 if (it) {
@@ -161,16 +163,28 @@ private fun LazyListScope.sPenSleepCheckBox(
                         text = stringResource(R.string.settings_s_pen_sleep_enabled_info),
                         fontStyle = FontStyle.Italic,
                         style = MaterialTheme.typography.bodySmall,
+                        color = Color(0xFFCDB9E8)
                     )
                 } else {
                     Text(
                         text = stringResource(R.string.settings_s_pen_sleep_disabled_warning),
                         fontStyle = FontStyle.Italic,
                         style = MaterialTheme.typography.bodySmall,
+                        color = Color(0xFFFFD09A)
                     )
                 }
             }
         }
+        Switch(
+            checked = sPenSleepEnabled,
+            onCheckedChange = onSPenSleepEnabledChange,
+            colors = SwitchDefaults.colors(
+                checkedThumbColor = Color.White,
+                checkedTrackColor = Color(0xFFFF62D8),
+                uncheckedThumbColor = Color(0xFFD8CFEE),
+                uncheckedTrackColor = Color.White.copy(alpha = 0.15f)
+            )
+        )
     }
 }
 

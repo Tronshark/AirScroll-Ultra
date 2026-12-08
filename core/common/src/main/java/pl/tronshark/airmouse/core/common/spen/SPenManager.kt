@@ -27,25 +27,35 @@ class SPenManager(
     fun connect(sPenManagerConnectionResultCallback: ConnectionResultCallback) {
         Log.i(TAG, "Connecting to S-Pen...")
 
+        isSPenButtonDown = false
+
         val activity = activityProvider.getActivity() ?: run {
             Log.e(TAG, "Activity is null, cannot connect to S-Pen")
             sPenManagerConnectionResultCallback.onFailure(SpenRemote.Error.UNKNOWN)
             return
         }
 
-        if (isSPenSupported()) {
-            val sPenRemote = SpenRemote.getInstance()
-
-            if (!sPenRemote.isConnected) {
-                sPenRemote.connect(
-                    activity,
-                    SPenRemoteConnectionResultCallback(sPenManagerConnectionResultCallback)
-                )
-            }
-        } else {
+        if (!isSPenSupported()) {
             Log.w(TAG, "S-Pen is not supported, cannot connect")
             sPenManagerConnectionResultCallback.onFailure(SpenRemote.Error.UNSUPPORTED_DEVICE)
+            return
         }
+
+        val sPenRemote = SpenRemote.getInstance()
+
+        // If a stale connection exists, reset it first. Otherwise connect() is
+        // skipped and the caller never receives a callback (mode start hangs).
+        if (sPenRemote.isConnected) {
+            Log.w(TAG, "S-Pen already connected, resetting connection")
+            runCatching { sPenRemote.disconnect(activity) }
+            sPenUnitManager = null
+            isAirMotionRegistered = false
+        }
+
+        sPenRemote.connect(
+            activity,
+            SPenRemoteConnectionResultCallback(sPenManagerConnectionResultCallback)
+        )
     }
 
     private inner class SPenRemoteConnectionResultCallback(
@@ -81,11 +91,11 @@ class SPenManager(
             try {
                 unitManager.registerSpenEventListener(mButtonEventListener, buttonUnit)
             } catch (e: SecurityException) {
-                Firebase.crashlytics.recordException(e)
+                runCatching { Firebase.crashlytics.recordException(e) }
                 Log.e(TAG, "Error registering button event listener", e)
                 errorCallback(SpenRemote.Error.UNSUPPORTED_DEVICE)
             } catch (e: Exception) {
-                Firebase.crashlytics.recordException(e)
+                runCatching { Firebase.crashlytics.recordException(e) }
                 Log.e(TAG, "Error registering button event listener", e)
                 errorCallback(SpenRemote.Error.UNKNOWN)
             }
@@ -102,29 +112,31 @@ class SPenManager(
             Log.w(TAG, "Air motion event listener already registered")
             return
         }
-        isAirMotionRegistered = true
 
-        sPenUnitManager?.let { unitManager ->
-            val airMotionUnit = unitManager.getUnit(SpenUnit.TYPE_AIR_MOTION)
+        val unitManager = sPenUnitManager ?: run {
+            Log.e(TAG, "S-Pen unit manager is null, cannot register air motion listener")
+            errorCallback(SpenRemote.Error.UNKNOWN)
+            return
+        }
 
-            val mAirMotionEventListener = SpenEventListener { event ->
-                val mEvent = AirMotionEvent(event)
-                airMotionEventListener.onEvent(mEvent.deltaX, mEvent.deltaY, mEvent.timeStamp)
-            }
+        val airMotionUnit = unitManager.getUnit(SpenUnit.TYPE_AIR_MOTION)
+        val mAirMotionEventListener = SpenEventListener { event ->
+            val mEvent = AirMotionEvent(event)
+            airMotionEventListener.onEvent(mEvent.deltaX, mEvent.deltaY, mEvent.timeStamp)
+        }
 
-            try {
-                unitManager.registerSpenEventListener(mAirMotionEventListener, airMotionUnit)
-            } catch (e: SecurityException) {
-                Log.e(TAG, "Error registering button event listener", e)
-                Firebase.crashlytics.recordException(e)
-                errorCallback(SpenRemote.Error.UNSUPPORTED_DEVICE)
-            } catch (e: Exception) {
-                Log.e(TAG, "Error registering button event listener", e)
-                Firebase.crashlytics.recordException(e)
-                errorCallback(SpenRemote.Error.UNKNOWN)
-            }
-
+        try {
+            unitManager.registerSpenEventListener(mAirMotionEventListener, airMotionUnit)
+            isAirMotionRegistered = true
             Log.i(TAG, "Air motion event listener registered")
+        } catch (e: SecurityException) {
+            Log.e(TAG, "Error registering air motion event listener", e)
+            runCatching { Firebase.crashlytics.recordException(e) }
+            errorCallback(SpenRemote.Error.UNSUPPORTED_DEVICE)
+        } catch (e: Exception) {
+            Log.e(TAG, "Error registering air motion event listener", e)
+            runCatching { Firebase.crashlytics.recordException(e) }
+            errorCallback(SpenRemote.Error.UNKNOWN)
         }
     }
 
@@ -146,8 +158,9 @@ class SPenManager(
             val airMotionUnit = it.getUnit(SpenUnit.TYPE_AIR_MOTION)
             it.unregisterSpenEventListener(buttonUnit)
             it.unregisterSpenEventListener(airMotionUnit)
-            isAirMotionRegistered = false
         }
+        isAirMotionRegistered = false
+        isSPenButtonDown = false
         sPenUnitManager = null
 
         try {
@@ -158,7 +171,7 @@ class SPenManager(
                 "Error disconnecting from S-Pen, probably activity destroyed before disconnect",
                 e
             )
-            Firebase.crashlytics.recordException(e)
+            runCatching { Firebase.crashlytics.recordException(e) }
         }
     }
 
@@ -189,11 +202,11 @@ class SPenManager(
             }
         } catch (e: ClassNotFoundException) {
             Log.e(TAG, "SpenRemote class not found, S-Pen features unavailable", e)
-            Firebase.crashlytics.recordException(e)
+            runCatching { Firebase.crashlytics.recordException(e) }
             false
         } catch (e: Exception) {
             Log.e(TAG, "Error checking if S-Pen is supported", e)
-            Firebase.crashlytics.recordException(e)
+            runCatching { Firebase.crashlytics.recordException(e) }
             false
         }
     }

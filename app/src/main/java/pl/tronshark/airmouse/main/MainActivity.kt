@@ -35,10 +35,9 @@ class MainActivity : ComponentActivity() {
 
     override fun onDestroy() {
         Log.d(TAG, "onDestroy")
-        if (!isChangingConfigurations) {
-            sPenManager.disconnect()
-            AppToServiceEvent.event.tryEmit(AppToServiceEvent.Event.Stop)
-        }
+        // Don't stop the S Pen / mouse mode when the Activity is closed.
+        // The feature is delivered by the AccessibilityService and should keep
+        // running in the background until the user stops it (notification/UI).
         super.onDestroy()
     }
 
