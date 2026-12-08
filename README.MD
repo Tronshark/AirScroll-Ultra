@@ -9,7 +9,7 @@ AirScroll Ultra is an Android app that lets you control a supported Samsung phon
 ## Screenshots
 
 <p align="center">
-  <img src="docs/images/home.jpg" alt="AirScroll Ultra home screen" width="240" />
+  <img src="docs/images/mouse-mode.jpg" alt="Mouse mode" width="240" />
   <img src="docs/images/scroll-mode.jpg" alt="Scroll mode selected" width="240" />
   <img src="docs/images/settings.jpg" alt="Settings screen" width="240" />
 </p>
