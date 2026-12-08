@@ -84,7 +84,7 @@ Download the latest APK from the [Releases](../../releases) page.
 
 If you find AirScroll Ultra useful, you can support development here:
 
-<a href="https://www.buymeacoffee.com/tronshark" target="_blank"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=tronshark&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" alt="Buy Me A Coffee" /></a>
+<a href="https://www.buymeacoffee.com/tronshark" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="60" /></a>
 
 ## Build From Source
 
