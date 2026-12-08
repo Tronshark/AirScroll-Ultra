@@ -4,10 +4,6 @@ import android.accessibilityservice.AccessibilityService
 import android.content.Intent
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
-import com.google.firebase.Firebase
-import com.google.firebase.analytics.FirebaseAnalytics
-import com.google.firebase.analytics.analytics
-import com.google.firebase.analytics.logEvent
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -71,13 +67,7 @@ class MouseService : AccessibilityService() {
     private fun stopCurrentStartNew(newMode: ModeStatus) {
         modeSwitchJob?.cancel()
         modeSwitchJob = serviceScope.launch {
-            if (newMode != ModeStatus.Off) {
-                runCatching {
-                    Firebase.analytics.logEvent(Analytics.EVENT_MODE_STARTED) {
-                        param(FirebaseAnalytics.Param.ITEM_NAME, newMode.name)
-                    }
-                }
-            }
+            // analytics removed
 
             stopMode(stopMode = ModeStatus.Loading)
             delay(timeMillis = DELAY_BETWEEN_MODES)

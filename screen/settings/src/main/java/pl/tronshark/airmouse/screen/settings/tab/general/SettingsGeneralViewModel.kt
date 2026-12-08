@@ -1,8 +1,5 @@
 package pl.tronshark.airmouse.screen.settings.tab.general
 
-import com.google.firebase.Firebase
-import com.google.firebase.analytics.analytics
-import com.google.firebase.crashlytics.crashlytics
 import dagger.hilt.android.lifecycle.HiltViewModel
 import pl.tronshark.airmouse.core.common.utils.PrefKeys
 import pl.tronshark.airmouse.core.common.utils.PreferencesManager
@@ -28,8 +25,6 @@ internal class SettingsGeneralViewModel @Inject constructor(
             PrefKeys.ANALYTICS_ENABLED -> {
                 (action.value as? Boolean)?.let { enabled ->
                     preferencesManager.put(action.key, action.value)
-                    Firebase.analytics.setAnalyticsCollectionEnabled(enabled)
-                    Firebase.crashlytics.isCrashlyticsCollectionEnabled = enabled
                     updateState { it.copy(analyticsEnabled = enabled) }
                 }
             }

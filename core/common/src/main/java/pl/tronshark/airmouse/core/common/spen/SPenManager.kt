@@ -1,8 +1,6 @@
 package pl.tronshark.airmouse.core.common.spen
 
 import android.util.Log
-import com.google.firebase.Firebase
-import com.google.firebase.crashlytics.crashlytics
 import com.samsung.android.sdk.penremote.AirMotionEvent
 import com.samsung.android.sdk.penremote.ButtonEvent
 import com.samsung.android.sdk.penremote.SpenEventListener
@@ -91,11 +89,9 @@ class SPenManager(
             try {
                 unitManager.registerSpenEventListener(mButtonEventListener, buttonUnit)
             } catch (e: SecurityException) {
-                runCatching { Firebase.crashlytics.recordException(e) }
                 Log.e(TAG, "Error registering button event listener", e)
                 errorCallback(SpenRemote.Error.UNSUPPORTED_DEVICE)
             } catch (e: Exception) {
-                runCatching { Firebase.crashlytics.recordException(e) }
                 Log.e(TAG, "Error registering button event listener", e)
                 errorCallback(SpenRemote.Error.UNKNOWN)
             }
@@ -131,11 +127,9 @@ class SPenManager(
             Log.i(TAG, "Air motion event listener registered")
         } catch (e: SecurityException) {
             Log.e(TAG, "Error registering air motion event listener", e)
-            runCatching { Firebase.crashlytics.recordException(e) }
             errorCallback(SpenRemote.Error.UNSUPPORTED_DEVICE)
         } catch (e: Exception) {
             Log.e(TAG, "Error registering air motion event listener", e)
-            runCatching { Firebase.crashlytics.recordException(e) }
             errorCallback(SpenRemote.Error.UNKNOWN)
         }
     }
@@ -171,7 +165,6 @@ class SPenManager(
                 "Error disconnecting from S-Pen, probably activity destroyed before disconnect",
                 e
             )
-            runCatching { Firebase.crashlytics.recordException(e) }
         }
     }
 
@@ -202,11 +195,9 @@ class SPenManager(
             }
         } catch (e: ClassNotFoundException) {
             Log.e(TAG, "SpenRemote class not found, S-Pen features unavailable", e)
-            runCatching { Firebase.crashlytics.recordException(e) }
             false
         } catch (e: Exception) {
             Log.e(TAG, "Error checking if S-Pen is supported", e)
-            runCatching { Firebase.crashlytics.recordException(e) }
             false
         }
     }

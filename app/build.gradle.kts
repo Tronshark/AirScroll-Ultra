@@ -1,8 +1,6 @@
 plugins {
     alias(libs.plugins.module.android.application)
-    // alias(libs.plugins.firebase.crashlytics)
     alias(libs.plugins.kotlin.serialization)
-    // alias(libs.plugins.google.services)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.hilt.plugin)
     alias(libs.plugins.ksp)
@@ -32,6 +30,7 @@ android {
     buildTypes {
         getByName("release") {
             isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -67,8 +66,6 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(platform(libs.androidx.compose.bom))
-    implementation(platform(libs.firebase.bom))
-    implementation(libs.bundles.firebase)
 
     implementation(libs.bundles.haze)
 

@@ -16,8 +16,6 @@ import android.view.WindowManager
 import android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT
 import android.view.WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY
 import android.widget.ImageView
-import com.google.firebase.Firebase
-import com.google.firebase.crashlytics.crashlytics
 import pl.tronshark.airmouse.core.common.notifications.NotificationsManager
 import pl.tronshark.airmouse.core.common.spen.AppToServiceEvent.ModeStatus
 import pl.tronshark.airmouse.core.common.spen.SPenManager
@@ -90,7 +88,6 @@ abstract class CursorMode<T : CursorAnimator>(
                     windowManager.addView(view, layoutParams)
                 } catch (e: Exception) {
                     Log.e(tagName, "Error adding cursor view to window manager", e)
-                    Firebase.crashlytics.recordException(e)
                     showErrorAndStopService(ERROR_WINDOW_MANAGER)
                 }
             }

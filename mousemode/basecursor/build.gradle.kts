@@ -11,8 +11,6 @@ dependencies {
     implementation(project(":core:common"))
 	implementation(project(":mousemode:base"))
 
-    implementation(platform(libs.firebase.bom))
-    implementation(libs.bundles.firebase)
 
     implementation(libs.androidx.core.ktx)
 }
