@@ -51,7 +51,6 @@ import pl.tronshark.airmouse.core.ui.utils.copy
 import pl.tronshark.airmouse.screen.manual.components.ManualTopAppBar
 import pl.tronshark.airmouse.screen.manual.components.appInfoComponent
 import pl.tronshark.airmouse.screen.manual.components.birdHuntBanner
-import pl.tronshark.airmouse.screen.manual.components.videoComponent
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -161,9 +160,6 @@ private fun LazyListScope.handlePageFeature(
         birdHuntBanner()
     }
 
-    is ManualPageFeature.Video -> {
-        videoComponent(feature.uri)
-    }
 }
 
 private fun LazyListScope.manualPage(

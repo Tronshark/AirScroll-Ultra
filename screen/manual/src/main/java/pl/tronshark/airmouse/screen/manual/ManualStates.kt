@@ -1,10 +1,8 @@
 package pl.tronshark.airmouse.screen.manual
 
-import android.net.Uri
 import androidx.annotation.DrawableRes
 import androidx.annotation.RawRes
 import androidx.annotation.StringRes
-import androidx.core.net.toUri
 import com.halilibo.richtext.markdown.node.AstDocument
 import com.halilibo.richtext.markdown.node.AstNode
 import com.halilibo.richtext.markdown.node.AstNodeLinks
@@ -38,7 +36,6 @@ internal data class ManualPageData(
 sealed class ManualPageFeature {
     data object AppInfo : ManualPageFeature()
     data object Banners : ManualPageFeature()
-    data class Video(val uri: Uri) : ManualPageFeature()
 }
 
 internal val manualPageData = mapOf(
@@ -67,9 +64,6 @@ internal val manualPageData = mapOf(
         filledIconId = R.drawable.ic_preparation_1_filled,
         labelId = R.string.manual_page_step_1,
         descId = R.string.manual_page_step_1_desc,
-        featuresAfter = setOf(
-            ManualPageFeature.Video("asset:///manual_assets/step1.mp4".toUri())
-        )
     ),
     ManualPageType.PreparationStep2 to ManualPageData(
         fileId = R.raw.manual_page_preparation_step_2,
@@ -77,35 +71,23 @@ internal val manualPageData = mapOf(
         filledIconId = R.drawable.ic_preparation_2_filled,
         labelId = R.string.manual_page_step_2,
         descId = R.string.manual_page_step_2_desc,
-        featuresAfter = setOf(
-            ManualPageFeature.Video("asset:///manual_assets/step2.mp4".toUri())
-        )
     ),
     ManualPageType.PreparationStep3 to ManualPageData(
         fileId = R.raw.manual_page_preparation_step_3,
         iconId = R.drawable.ic_preparation_3,
         labelId = R.string.manual_page_step_3,
         descId = R.string.manual_page_step_3_desc,
-        featuresAfter = setOf(
-            ManualPageFeature.Video("asset:///manual_assets/step3.mp4".toUri())
-        )
     ),
     ManualPageType.MouseMode to ManualPageData(
         fileId = R.raw.manual_page_mouse,
         iconId = coreR.drawable.ic_mouse_mode,
         filledIconId = coreR.drawable.ic_mouse_mode_filled,
         labelId = coreR.string.pen_mode_mouse,
-        featuresAfter = setOf(
-            ManualPageFeature.Video("asset:///manual_assets/mouse.mp4".toUri())
-        )
     ),
     ManualPageType.ScrollMode to ManualPageData(
         fileId = R.raw.manual_page_scroll,
         iconId = coreR.drawable.ic_scroll_mode,
         filledIconId = coreR.drawable.ic_scroll_mode_filled,
         labelId = coreR.string.pen_mode_scroll,
-        featuresAfter = setOf(
-            ManualPageFeature.Video("asset:///manual_assets/scroll.mp4".toUri())
-        )
     )
 )
