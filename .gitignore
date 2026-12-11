@@ -25,3 +25,6 @@ local.properties
 /app/release
 /app/google-services.json
 *.hprof
+
+/app/airscroll-release.jks
+

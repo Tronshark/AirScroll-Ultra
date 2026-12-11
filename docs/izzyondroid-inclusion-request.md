@@ -4,8 +4,9 @@
 **Package name:** pl.tronshark.airmouse
 **Source code:** https://github.com/Tronshark/AirScroll-Ultra
 **License:** GPL-3.0
-**Release APK:** https://github.com/Tronshark/AirScroll-Ultra/releases/latest (attach the signed release APK to the release before submitting)
+**Release APK:** https://github.com/Tronshark/AirScroll-Ultra/releases/tag/v1.0.1
 **Category:** System / Utilities
+**Version:** 1.0.1 (versionCode 2)
 
 **Short description:** Control your Samsung phone with S Pen air gestures - air mouse and scroll.
 
@@ -22,7 +23,7 @@ These are essential to the app's core functionality: they provide the Air Action
 **Other checks:**
 - No Firebase, Crashlytics, Google Play Services, ads or analytics.
 - Google Play In-App Review and placeholder analytics settings have been removed.
-- APK is signed with the developer's release key and is not debuggable.
+- APK is signed with the developer's release key (v3 scheme), is not debuggable, and is available on the tagged v1.0.1 GitHub release.
 - Fastlane metadata (short/full description, icon, screenshots, changelog) is in `fastlane/metadata/android/en-US/`.
 
 Please let me know if anything else is needed.

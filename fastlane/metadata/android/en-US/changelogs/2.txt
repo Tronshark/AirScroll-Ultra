@@ -1,0 +1,6 @@
+Version 1.0.1
+
+* Removed Google Play In-App Review and unused analytics placeholders
+* Removed old in-app demo videos from the setup guide
+* No ads, analytics, trackers or Firebase dependencies
+* Same Air Mouse and Scroll features using Samsung S Pen Air Actions
