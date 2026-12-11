@@ -54,7 +54,6 @@ internal fun SettingsGeneralTab(
     SettingsGeneralTabContent(
         viewState = viewState,
         contentPadding = contentPadding,
-        onPrefChanged = { key, value -> viewModel.onViewAction(SettingsViewAction.UpdatePreference(key, value)) },
     )
     // @formatter:onn
 }
@@ -63,18 +62,12 @@ internal fun SettingsGeneralTab(
 private fun SettingsGeneralTabContent(
     viewState: SettingsGeneralState,
     contentPadding: PaddingValues,
-    onPrefChanged: (PrefKey<Boolean>, Boolean) -> Unit = { _, _ -> }
 ) {
     LazyColumn(
         contentPadding = contentPadding,
         modifier = Modifier.fillMaxSize()
     ) {
         notificationsComponent()
-        horizontalDivider()
-        analyticsToggle(
-            analyticsEnabled = viewState.analyticsEnabled,
-            onPrefChanged = onPrefChanged
-        )
         horizontalDivider()
     }
 }
@@ -93,23 +86,6 @@ internal fun LazyListScope.notificationsComponent() {
     }
 }
 
-private fun LazyListScope.analyticsToggle(
-    analyticsEnabled: Boolean,
-    onPrefChanged: (PrefKey<Boolean>, Boolean) -> Unit = { _, _ -> }
-) {
-    preferenceItem(
-        iconId = coreR.drawable.ic_analytics,
-        labelId = R.string.settings_analytics,
-        onClick = { onPrefChanged(PrefKeys.ANALYTICS_ENABLED, !analyticsEnabled) }
-    ) {
-        Switch(
-            checked = analyticsEnabled,
-            onCheckedChange = {
-                onPrefChanged(PrefKeys.ANALYTICS_ENABLED, it)
-            }
-        )
-    }
-}
 
 private fun LazyListScope.preferenceItem(
     @DrawableRes iconId: Int,

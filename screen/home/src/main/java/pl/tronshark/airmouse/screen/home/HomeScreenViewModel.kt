@@ -92,9 +92,6 @@ class HomeScreenViewModel @Inject constructor(
     private fun checkLaunchCount() {
         val launchCount = preferencesManager.get(PrefKeys.LAUNCH_COUNT) + 1
         preferencesManager.put(PrefKeys.LAUNCH_COUNT, launchCount)
-        if (launchCount % 5 == 0) viewModelScope.launch {
-            _events.emit(HomeScreenEvent.TryToShowReviewDialog)
-        }
     }
 
     companion object {

@@ -1,7 +1,6 @@
 package pl.tronshark.airmouse.screen.settings.tab.general
 
 import dagger.hilt.android.lifecycle.HiltViewModel
-import pl.tronshark.airmouse.core.common.utils.PrefKeys
 import pl.tronshark.airmouse.core.common.utils.PreferencesManager
 import pl.tronshark.airmouse.screen.settings.mvi.SettingsTabViewModel
 import pl.tronshark.airmouse.screen.settings.mvi.SettingsViewAction
@@ -15,25 +14,9 @@ internal class SettingsGeneralViewModel @Inject constructor(
     startState = SettingsGeneralState()
 ) {
     override fun onViewAction(action: SettingsViewAction) = when (action) {
-        is SettingsViewAction.UpdatePreference<*> -> updateGeneralPreference(action)
         is SettingsViewAction.RefreshData -> refreshSettingsData()
         else -> Unit
     }
 
-    fun <Key> updateGeneralPreference(action: SettingsViewAction.UpdatePreference<Key>) {
-        when (action.key) {
-            PrefKeys.ANALYTICS_ENABLED -> {
-                (action.value as? Boolean)?.let { enabled ->
-                    preferencesManager.put(action.key, action.value)
-                    updateState { it.copy(analyticsEnabled = enabled) }
-                }
-            }
-        }
-    }
-
-    override fun refreshSettingsData() = updateState {
-        SettingsGeneralState(
-            analyticsEnabled = preferencesManager.get(PrefKeys.ANALYTICS_ENABLED)
-        )
-    }
+    override fun refreshSettingsData() = updateState { SettingsGeneralState() }
 }

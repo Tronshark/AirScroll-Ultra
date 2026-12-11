@@ -1,0 +1,6 @@
+Initial release.
+
+* Air Mouse and Scroll modes using Samsung S Pen Air Actions
+* Redesigned UI and AirScroll Ultra branding
+* Fixes for S Pen connection / mode switching stuck states
+* Setup guide and cursor customization

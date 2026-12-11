@@ -98,7 +98,12 @@ Open the project in Android Studio, configure your Android SDK (`local.propertie
 ./gradlew :app:assembleDebug
 ```
 
-> The project includes Firebase dependencies. If you don’t have `google-services.json`, configure Firebase for your own build or remove Firebase dependencies.
+
+## Distribution / F-Droid-style repositories
+
+The application code is GPL-3.0 and Free Software. However, the app depends on Samsung's **proprietary S Pen Remote SDK** (`libs/*.jar`) to access Air Actions motion and button events. Because these are prebuilt closed-source binaries, the app does not meet the official F-Droid inclusion policy and is intended for repositories that allow essential non-free components (for example IzzyOnDroid, where it is flagged `NonFreeComp`).
+
+There are no ads, analytics, trackers, or Firebase/Play Services dependencies. Fastlane metadata for Android app repositories is available under `fastlane/metadata/android/en-US/`.
 
 ## Legal
 

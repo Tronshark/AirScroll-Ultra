@@ -16,7 +16,6 @@ data class HomeScreenState(
 )
 
 sealed class HomeScreenEvent {
-    data object TryToShowReviewDialog : HomeScreenEvent()
 }
 
 sealed class HomeViewAction {

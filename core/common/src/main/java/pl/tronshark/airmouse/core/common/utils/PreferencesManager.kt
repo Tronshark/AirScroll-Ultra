@@ -113,8 +113,6 @@ object PrefKeys {
     val SCROLL_DISTANCE = PrefKey("scroll_distance", 10f, 1f, 10f..100f)
     val FIRST_RUN = PrefKey("first_run", true)
     val LAUNCH_COUNT = PrefKey("launch_count", 0)
-    val ANALYTICS_CONSENT_SHOWED = PrefKey("analytics_consent_showed", false)
-    val ANALYTICS_ENABLED = PrefKey("analytics_enabled", false)
 }
 
 data class PrefKey<T>(

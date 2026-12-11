@@ -1,0 +1,24 @@
+AirScroll Ultra turns your Samsung S Pen into a touchless remote for your phone. Using the S Pen Air Actions (motion + button) framework, it moves an on-screen cursor and performs actions without you ever touching the display.
+
+FEATURES
+
+* Air Mouse mode - move a cursor by moving the S Pen in the air; press the S Pen button to click or drag.
+* Scroll mode - scroll feeds and short-form video apps (Instagram Reels, TikTok, YouTube Shorts) using configurable S Pen button gestures (single press, double press, long press).
+* Customizable cursor - size, speed/sensitivity, opacity, style (light/dark/S Pen) and auto-hide delay.
+* Built-in setup guide - tap the ? button in the app for step-by-step instructions and permission help.
+* Optional S Pen sleep setting to reduce battery drain when idle.
+
+REQUIREMENTS
+
+* Samsung phone or tablet with an S Pen that supports Air Actions (Bluetooth + motion sensors). Commonly supported: Galaxy Note10 series, Galaxy S20 Ultra through S24 Ultra, and Galaxy Tab S6 and newer (depending on the S Pen model).
+* Android 12 or newer.
+* The Accessibility service must be enabled for the cursor/click features to work.
+* Not supported on non-Samsung devices or S Pen models without Air Actions (for example, some newer S Pen models such as the S25 Ultra do not include the required hardware).
+
+PRIVACY
+
+AirScroll Ultra has no ads, no analytics and no account. It does not collect, store or share your data. The Accessibility service is used only to display the cursor and perform the requested gestures. Some banking/payment apps may block Accessibility services; you can temporarily disable the AirScroll Ultra service for those apps.
+
+NOTE
+
+This app depends on Samsung's proprietary S Pen Remote SDK, which is required for Air Actions to work. The application code itself is free and open source (GPL-3.0).
