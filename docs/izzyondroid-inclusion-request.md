@@ -27,3 +27,7 @@ These are essential to the app's core functionality: they provide the Air Action
 - Fastlane metadata (short/full description, icon, screenshots, changelog) is in `fastlane/metadata/android/en-US/`.
 
 Please let me know if anything else is needed.
+
+---
+
+Submitted as https://codeberg.org/IzzyOnDroid/repodata/issues/1092
